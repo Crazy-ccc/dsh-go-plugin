@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenCode Go",
+    "description": "在 DSH 中使用 OpenCode Go 订阅：实时模型列表、每会话路由与套餐额度查询。",
+    "detail": "docs/DETAIL.md"
+  }
+}

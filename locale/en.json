@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenCode Go",
+    "description": "Use an OpenCode Go subscription in DSH with a live model list, per-session routing, and plan usage.",
+    "detail": "docs/DETAIL.md"
+  }
+}
