@@ -19,7 +19,7 @@
 - 保存、刷新等操作在按钮上显示加载文案；页面有错误边界与重试；窄屏下自动收紧布局。
 - 每次成功刷新都会把模型目录缓存到 `$DSH_HOME/cache/opencode-go/models.json`；启动时先使用缓存，再后台刷新，网络失败不会清空已有模型。
 - 页面写入 Base URL 时使用 Host 返回的实际 Loader 行 id（`settingsNs`），兼容重命名后的插件行。
-- 监听 `llm/stream` 的 `usage` 分片，按模型列表中的 token 价格估算每次请求花费并按模型累计；账本保存在 `$DSH_HOME/plugin-data/opencode-go/usage-ledger.json`，随 `/usage` 的 `monthly.resetsAt` 重置日期清零。「本周期模型花费」卡片展示本周期总花费、请求次数与重置日期，每个模型自己的花费显示在模型目录对应行的尾部，并注明与月度额度同周期重置。
+- 监听 `llm/stream` 的 `usage` 分片，按模型列表中的 token 价格估算每次请求花费并按模型累计；账本保存在 `$DSH_HOME/plugin-data/opencode-go/usage-ledger.json`（5 秒防抖合并写盘，停用时立即 flush），随 `/usage` 的 `monthly.resetsAt` 重置日期清零。「本周期模型花费」卡片展示本周期总花费、请求次数与重置日期，每个模型自己的花费显示在模型目录对应行的尾部，并注明与月度额度同周期重置。
 - **Plugins → OpenCode Go** 的 bundle 页面复用同一个配置页，作为隐藏左侧栏入口后的备用入口。
 
 ## 凭据

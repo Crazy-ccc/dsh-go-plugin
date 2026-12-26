@@ -372,7 +372,7 @@ async function main() {
     } catch {
       return false
     }
-  }, 'ledger file')
+  }, 'ledger file', 9000)
 
   const usageRoute = await callRoute(first.resources, '/opencode-go/api/usage')
   assert.equal(usageRoute.status, 200)
@@ -389,7 +389,7 @@ async function main() {
     } catch {
       return false
     }
-  }, 'ledger period persisted')
+  }, 'ledger period persisted', 9000)
 
   const refreshRoute = await callRoute(first.resources, '/opencode-go/api/refresh', 'POST')
   assert.equal(refreshRoute.status, 200)
