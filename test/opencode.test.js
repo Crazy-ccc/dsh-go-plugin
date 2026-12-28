@@ -222,6 +222,7 @@ test('builds a chat-completions profile with the OpenCode endpoint and compatibi
   assert.equal(profile.compat.thinkingFormat, 'openai')
   assert.equal(profile.compat.supportsReasoningEffort, true)
   assert.equal(profile.models.length, 1)
+  assert.equal(profile.models[0].maxTokens, 32_768)
   assert.equal(profile.defaultMaxTokens, DEFAULT_MODEL_MAX_TOKENS)
   assert.equal(profile.defaultMaxTokens, 32_768)
   assert.equal(profile.defaultContextWindow, 200_000)
@@ -233,6 +234,8 @@ test('caps defaultMaxTokens at the safe ceiling and honors a lower configured va
   assert.equal(huge.defaultContextWindow, 1_000_000)
   const lower = providerProfile([], { ...options, defaultMaxTokens: 16_384 })
   assert.equal(lower.defaultMaxTokens, 16_384)
+  const lowerWithModel = providerProfile([{ id: 'm', name: 'M', input: ['text'] }], { ...options, defaultMaxTokens: 16_384 })
+  assert.equal(lowerWithModel.models[0].maxTokens, 16_384)
 })
 
 test('sanitizes cached profiles and drops unknown fields such as an old maxTokens', () => {

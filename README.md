@@ -2,6 +2,8 @@
 
 在 DeepSeek Harness（DSH）中使用 OpenCode Go 订阅的本地 bundle。它把 OpenCode Go 注册成 DSH 的 `opencode-go` 模型路由，启动时和手动刷新时从 OpenCode 官方模型接口读取最新模型列表，并为每个会话补上 OpenCode 需要的 `x-opencode-session` 请求头。它还提供额度查询：5 小时、每周、每月三个窗口。
 
+当前适配 DSH **0.4.0-rc.1**，`engines.dsh` 为 `^0.4.0-rc.1`。
+
 ## 能力
 
 - **模型接入**：通过 DSH 的 `piAiProviders` 注册 OpenAI Chat Completions 兼容路由，地址为 `https://opencode.ai/inference/go/openai/v1`。
@@ -81,7 +83,7 @@ key 只由 Host 读取；命令和工具的返回值、模型列表与日志都�
 
 配置页保存 Base URL 时使用的是 Host 返回的当前 Loader 行 id（`state.settingsNs`），所以重命名插件行后仍然能正确写入。
 
-**输出上限**：OpenCode 模型列表里的 `limit.output` 是模型能力（有的高达 1M），不会被直接写进 `models[].maxTokens`，否则每次请求都会带上巨大的 `max_tokens`。路由使用 `defaultMaxTokens` 作为保守上限，默认且最多 **32768**，可在行配置里用更小的值覆盖：
+**输出上限**：OpenCode 模型列表里的 `limit.output` 是模型能力（有的高达 1M），不会被直接当作请求上限。DSH 0.4 中，路由的 `defaultMaxTokens` 只作为能力回退，真正成为每次请求默认上限的是模型条目的显式 `maxTokens`；因此插件会为每个提供的模型写入保守值（默认且最多 **32768**），可在行配置里用更小的值覆盖：
 
 ```yaml
 - id: opencode-go

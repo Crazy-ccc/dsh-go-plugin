@@ -246,7 +246,7 @@ async function main() {
   assert.equal(live.provider, 'opencode-go')
   assert.equal(live.profile.models.length, 2)
   assert.equal(live.profile.models[0].reasoningEfforts.high, 'high')
-  assert.equal(Object.hasOwn(live.profile.models[0], 'maxTokens'), false)
+  assert.equal(live.profile.models[0].maxTokens, 32_768)
   assert.equal(Object.hasOwn(live.profile.models[0], 'monthlyUsage'), false)
   assert.equal(Object.hasOwn(live.profile.models[0], 'outputLimit'), false)
   assert.equal(live.profile.defaultMaxTokens, 32_768)

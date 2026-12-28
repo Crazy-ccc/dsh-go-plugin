@@ -5,7 +5,7 @@
 ## 它做什么
 
 - 注册 `opencode-go` 模型路由，使用 `https://opencode.ai/inference/go/openai/v1` 的 OpenAI Chat Completions 兼容入口。
-- 从 OpenCode 官方模型列表读取模型 id、显示名、上下文长度、图像输入和思考档位。列表里的输出上限只代表模型能力，不会成为每次请求的默认上限；路由使用保守的 `defaultMaxTokens`（默认且最多 32768）。
+- 从 OpenCode 官方模型列表读取模型 id、显示名、上下文长度、图像输入和思考档位。列表里的输出上限只代表模型能力，不会成为每次请求的默认上限；为适配 DSH 0.4（只有模型条目的显式 `maxTokens` 会成为请求默认上限），插件给每个模型条目写入保守的 `defaultMaxTokens`（默认且最多 32768，可调低）。
 - 模型目录展示 OpenCode 返回的套餐元数据：上下文、最大输出、思考档位、原生接口、各档月额度（Go / Go Plus / Go Teams），以及免费、推荐、ZDR、训练数据和区域限制徽标。
 - 模型目录默认展开，支持按名称/ID 搜索，以及「全部 / 免费 / ZDR / 支持思考」筛选；`go.monthly_usage` 以套餐档位额度芯片展示（如 `Go $100`），免费模型单独标注。
 - 在配置页点击「刷新模型」或由 Agent 调用 `opencode_go_refresh_models` 工具时立即更新路由，不需要重启。
